@@ -1,0 +1,12 @@
+{
+  "name": "shades360-salon-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Shades 360 salon website and offers CMS",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

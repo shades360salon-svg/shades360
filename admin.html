@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0b0b0a" />
+    <title>Offers Admin | Shades 360</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/styles.css?v=final-mobile-fit-20261201" />
+    <link rel="stylesheet" href="/src/admin.css?v=cms-voucher-20261201" />
+    <script src="/src/admin.js?v=cms-voucher-20261201" defer></script>
+  </head>
+  <body class="admin-body">
+    <header class="admin-topbar">
+      <a class="admin-brand" href="/index.html" aria-label="Shades 360 website home">
+        <img src="/images/shades-logo-transparent.png" alt="Shades 360" />
+        <span>SHADES 360 <small>OFFERS CMS</small></span>
+      </a>
+      <a class="admin-back" href="/index.html">View website <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="admin-main">
+      <section class="admin-auth" id="admin-auth" hidden>
+        <p class="eyebrow"><span class="eyebrow-line"></span> PRIVATE SALON ADMIN</p>
+        <h1 id="auth-title">Sign in</h1>
+        <p class="admin-intro" id="auth-copy">Sign in to manage the offers shown on the Shades 360 home page.</p>
+        <p class="admin-alert" id="auth-message" role="status" aria-live="polite" hidden></p>
+
+        <form id="setup-form" class="admin-form" hidden>
+          <label>One-time setup code<input name="setupToken" autocomplete="one-time-code" required /></label>
+          <label>Admin email<input name="email" type="email" autocomplete="email" required maxlength="180" /></label>
+          <label>Create a password<input name="password" type="password" autocomplete="new-password" minlength="12" required /></label>
+          <label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="12" required /></label>
+          <button class="button button-gold admin-submit" type="submit">Create admin account <span aria-hidden="true">↗</span></button>
+        </form>
+
+        <form id="login-form" class="admin-form" hidden>
+          <label>Admin email<input name="email" type="email" autocomplete="username" required maxlength="180" /></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required /></label>
+          <button class="button button-gold admin-submit" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+        </form>
+      </section>
+
+      <section class="admin-dashboard" id="admin-dashboard" hidden>
+        <div class="admin-heading-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> SALON PROMOTIONS</p>
+            <h1>Offers <em>&amp; ads.</em></h1>
+            <p class="admin-intro">Create a promotion here and it will appear on the home page while it is published and in date.</p>
+          </div>
+          <button class="admin-signout" id="sign-out" type="button">Sign out</button>
+        </div>
+
+        <p class="admin-alert" id="dashboard-message" role="status" aria-live="polite" hidden></p>
+        <div class="admin-columns">
+          <section class="admin-panel admin-editor">
+            <div class="admin-panel-heading"><div><p class="eyebrow">PROMOTION DETAILS</p><h2 id="editor-title">New offer</h2></div><button class="admin-reset" id="reset-form" type="button">Clear</button></div>
+            <form id="offer-form" class="admin-form">
+              <input type="hidden" name="id" />
+              <label>Offer title<input name="title" maxlength="90" placeholder="e.g. A little more shine" required /></label>
+              <label>Small label<input name="eyebrow" maxlength="36" placeholder="e.g. THIS MONTH AT SHADES" /></label>
+              <label>Offer details<textarea name="description" rows="4" maxlength="320" placeholder="What is included? Add any important terms or exclusions." required></textarea></label>
+              <label>Offer image <span class="admin-hint">Optional. Upload a JPG, PNG, or WebP up to 3 MB, or paste an existing image URL below.</span><input name="promotionImage" type="file" accept="image/jpeg,image/png,image/webp" /></label>
+              <label>Image URL<input name="imageUrl" type="text" placeholder="/images/... or https://..." /></label>
+              <div class="admin-form-pair">
+                <label>Starts on<input name="startsOn" type="date" /></label>
+                <label>Ends on<input name="endsOn" type="date" /></label>
+              </div>
+              <label>Button label<input name="ctaText" maxlength="32" placeholder="Ask us about this offer" /></label>
+              <label>Button link<input name="ctaUrl" placeholder="/contact.html or https://..." /></label>
+              <label>Second button label <span class="admin-hint">Optional. For example, ask about this offer on Instagram.</span><input name="secondaryCtaText" maxlength="32" placeholder="Ask about this offer" /></label>
+              <label>Second button link<input name="secondaryCtaUrl" placeholder="https://... or /contact.html" /></label>
+              <label>Voucher code <span class="admin-hint">Optional. Shown on the offer card with a copy button.</span><input name="voucherCode" maxlength="24" placeholder="e.g. SHADE40" /></label>
+              <label class="admin-publish-toggle"><input name="published" type="checkbox" /><span><b>Publish on the home page</b><small>Offers outside their dates stay hidden automatically.</small></span></label>
+              <button class="button button-gold admin-submit" type="submit" id="save-offer">Save offer <span aria-hidden="true">↗</span></button>
+            </form>
+          </section>
+          <section class="admin-panel admin-list-panel">
+            <div class="admin-panel-heading"><div><p class="eyebrow">YOUR CONTENT</p><h2>All offers</h2></div><span class="admin-count" id="offer-count">0</span></div>
+            <div class="admin-offer-list" id="offer-list"><p class="admin-empty">No offers yet. Add one using the form.</p></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer class="admin-footer">SHADES 360 <span>·</span> ANNA NAGAR, CHENNAI</footer>
+  </body>
+</html>
