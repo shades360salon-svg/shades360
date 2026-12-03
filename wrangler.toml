@@ -18,7 +18,3 @@ id = "2c07eb11b18e46d2810dd69ff655c4fb"
 
 [observability]
 enabled = true
-
-[[pages]]
-name = "shades360-salon-site"
-pages_build_output_dir = "."
