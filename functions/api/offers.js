@@ -1,4 +1,4 @@
-import { todayInChennai, activeOffer } from '../_shared/date.js';
+import { todayInChennai, activeOffer } from '../_shared/security.js';
 
 export async function onRequestGet({ env }) {
   const raw = await env.SHADES_OFFERS.get('offers');
