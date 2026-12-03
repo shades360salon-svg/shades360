@@ -6,15 +6,15 @@ NODE_ENV = "production"
 
 [[kv_namespaces]]
 binding = "SHADES_OFFERS"
-id = ""
+id = "45bb038fdd684cb68ebfa0643777b987"
 
 [[kv_namespaces]]
 binding = "SHADES_ADMIN"
-id = ""
+id = "8fc055f47c114c53ab0213931c3f5ce5"
 
 [[kv_namespaces]]
 binding = "SHADES_SETUP"
-id = ""
+id = "2c07eb11b18e46d2810dd69ff655c4fb"
 
 [observability]
 enabled = true
