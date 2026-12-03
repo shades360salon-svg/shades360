@@ -1,4 +1,5 @@
-import { json, requireSession, securityHeaders, readJson, normalizeOffer, todayInChennai } from '../../_shared/security.js';
+import { json, requireSession, securityHeaders, readJson, normalizeOffer } from '../../_shared/security.js';
+import { todayInChennai } from '../../../_shared/date.js';
 
 export async function onRequestGet({ env, request }) {
   const headers = {};
