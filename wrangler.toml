@@ -21,3 +21,4 @@ enabled = true
 
 [[pages]]
 name = "shades360-salon-site"
+pages_build_output_dir = "."
