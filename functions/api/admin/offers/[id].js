@@ -1,4 +1,4 @@
-import { json, requireSession, securityHeaders, readJson, normalizeOffer } from '../../_shared/security.js';
+import { json, requireSession, securityHeaders, readJson, normalizeOffer } from '../../../_shared/security.js';
 
 export async function onRequestGet({ env, request, params }) {
   const headers = {};
