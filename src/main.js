@@ -36,7 +36,7 @@ if (shouldPlayIntro) {
 }
 
 const services = [
-  { name: 'Cut & style', kicker: '01 / CUT & STYLE', photo: '/images/hair-styling.webp', label: 'HAIR · STYLE', groups: [
+  { name: 'Cut & style', kicker: '01 / CUT & STYLE', photo: '/images/men-haircut.webp', photoAlt: "A barber carefully styles a man's hair in a warm salon", label: 'HAIR · STYLE', groups: [
     { title: 'Haircut & style · women', rows: [['One Length', '700'], ['Creative Haircut', '1500'], ['Kidscut Girl', '700'], ['Fringes/Bangs', '300']] },
     { title: 'Men’s cut & beard', rows: [['Basic Haircut', '500'], ['Creative Haircut', '1000'], ['Kidscut Boys', '500'], ['Beard Design', '300'], ['Shave', '200'], ['Zero Trim', '100']] },
     { title: 'Style bar', rows: [['Hairwash & Blastdry', '500'], ['Straight Blow Dry', '700'], ['In Curl / Out Curl', '800'], ['Ironing', '1000 Onwards'], ['Tongs', '1000 Onwards']] }
@@ -46,7 +46,7 @@ const services = [
     { title: 'Color bar · women’s', rows: [['Root Touch', '2000'], ['Global', '4000 Onwards'], ['Highlights Half Head', '4000'], ['Highlights Full Head', '6000 Onwards'], ['Balayage', '4000 Onwards'], ['Per Streaks', '500']] },
     { title: 'Hair relaxation · short / medium / long', rows: [['Hair Smoothening', '4000 / 6000 / 8000'], ['Straightening', '5000 / 7000 / 9000'], ['Keratin', '7000 / 9000 / 11000'], ['Botox', '7000 / 9000 / 11000']] }
   ]},
-  { name: 'Scalp & hairspa', kicker: '03 / SCALP & HAIRSPA', photo: '/images/scalp-treatment.webp', label: 'SCALP · HAIRSPA', groups: [
+  { name: 'Scalp & hairspa', kicker: '03 / SCALP & HAIRSPA', photo: '/images/men-scalp-treatment.webp', photoAlt: 'A man relaxes while receiving a professional scalp and hair wash treatment', label: 'SCALP · HAIRSPA', groups: [
     { title: 'Healthy scalp · men / women', rows: [['Anti Dandruff Treatment', '800 / 1200'], ['Anti Hairfall Treatment', '800 / 1200'], ['Oil Massage', '600 / 800']] },
     { title: 'Healthy hairspa · small / medium / long', rows: [['Moisturizing', '1000 / 1500 / 2000'], ['Frizz Free', '1000 / 1500 / 2000'], ['Color Saving', '1500 / 2000 / 2500'], ['Repairing', '1500 / 2000 / 2500'], ['Keratin', '1800 / 2200 / 2800']] },
     { title: 'Healthy hairspa · men', rows: [['Rejuvenating Hairspa', '700']] }
@@ -80,7 +80,7 @@ function renderServices(index) {
   kicker.textContent = item.kicker;
   photoLabel.textContent = item.label;
   photo.src = item.photo;
-  photo.alt = `${item.name} at Shades 360`;
+  photo.alt = item.photoAlt || `${item.name} at Shades 360`;
   list.innerHTML = item.groups.map(group => `<section class="service-group"><h3>${group.title}</h3>${group.rows.map(([name, price]) => `<div class="service-row"><span>${name}</span><span>${price}</span></div>`).join('')}</section>`).join('');
 }
 
@@ -89,10 +89,17 @@ if (tabs && list && photo && kicker && photoLabel) services.forEach((service, in
   button.className = 'service-tab';
   button.type = 'button';
   button.setAttribute('role', 'tab');
+  button.setAttribute('aria-controls', 'service-list');
   button.setAttribute('aria-selected', String(index === 0));
   button.tabIndex = index === 0 ? 0 : -1;
   button.innerHTML = `<span class="tab-number">0${index + 1}</span><span>${service.name}</span><span class="tab-arrow" aria-hidden="true">↗</span>`;
-  button.addEventListener('click', () => renderServices(index));
+  button.addEventListener('click', () => {
+    renderServices(index);
+    document.querySelector('.service-categories')?.scrollIntoView({
+      behavior: 'instant',
+      block: 'start'
+    });
+  });
   button.addEventListener('keydown', event => {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
@@ -108,7 +115,12 @@ if (tabs && list && photo && kicker && photoLabel) renderServices(0);
 const header = document.querySelector('.site-header');
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.main-nav');
-function updateHeader() { header.classList.toggle('scrolled', window.scrollY > 30); }
+const pageHero = document.querySelector('.hero, .inner-hero');
+function updateHeader() {
+  if (!header) return;
+  const heroBottom = pageHero ? pageHero.getBoundingClientRect().bottom : 0;
+  header.classList.toggle('scrolled', !pageHero || heroBottom <= header.offsetHeight);
+}
 window.addEventListener('scroll', updateHeader, { passive: true });
 updateHeader();
 toggle.addEventListener('click', () => {
@@ -123,22 +135,12 @@ nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
   toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open navigation');
 }));
 
-const lightbox = document.querySelector('.lightbox');
-if (lightbox) {
-  const lightboxImage = lightbox.querySelector('img');
-  document.querySelectorAll('[data-lightbox]').forEach(button => button.addEventListener('click', () => {
-    lightboxImage.src = button.dataset.lightbox;
-    lightbox.showModal();
-  }));
-  lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
-  lightbox.addEventListener('click', event => { if (event.target === lightbox) lightbox.close(); });
-}
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
 
 const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
   if (entry.isIntersecting) { entry.target.classList.add('is-visible'); revealObserver.unobserve(entry.target); }
 }), { threshold: 0.12 });
-document.querySelectorAll('.intro-main, .intro-stamp, .section-heading, .services-layout, .space-copy, .gallery-heading, .gallery-grid, .reasons-inner, .instagram-section, .contact-inner').forEach(el => {
+document.querySelectorAll('.intro-main, .intro-stamp, .section-heading, .services-layout, .space-copy, .gallery-heading, .reasons-inner, .instagram-section, .contact-inner').forEach(el => {
   el.classList.add('reveal'); revealObserver.observe(el);
 });

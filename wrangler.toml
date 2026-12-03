@@ -1,0 +1,23 @@
+name = "shades360-salon-site"
+compatibility_date = "2026-12-03"
+
+[vars]
+NODE_ENV = "production"
+
+[[kv_namespaces]]
+binding = "SHADES_OFFERS"
+id = ""
+
+[[kv_namespaces]]
+binding = "SHADES_ADMIN"
+id = ""
+
+[[kv_namespaces]]
+binding = "SHADES_SETUP"
+id = ""
+
+[observability]
+enabled = true
+
+[[pages]]
+name = "shades360-salon-site"

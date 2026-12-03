@@ -1,4 +1,5 @@
 (() => {
+  document.documentElement.classList.add('hero-header-controlled');
   const navigationType = performance.getEntriesByType('navigation')[0]?.type || 'navigate';
   let sameSiteReferrer = false;
   let introSeen = false;
