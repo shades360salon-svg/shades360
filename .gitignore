@@ -7,4 +7,6 @@ data/
 .env.*
 !.env.example
 .wrangler/
+.playwright-mcp/
+qa-screens/
 
