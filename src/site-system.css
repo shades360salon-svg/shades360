@@ -153,6 +153,7 @@ section[id]{scroll-margin-top:88px}
 .site-header.scrolled{background:var(--paper);border-bottom-color:#e6e1d7;box-shadow:0 2px 14px rgba(17,16,14,.06)}
 .site-header:not(.scrolled) .brand span{color:#f7f3eb;text-shadow:0 1px 5px rgba(0,0,0,.65)}
 .site-header:not(.scrolled) .brand img{filter:drop-shadow(0 0 1.25px rgba(247,243,235,.88)) drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+body[data-page="home"]:not(.nav-open) .site-header:not(.scrolled) .brand img{filter:invert(1)}
 .site-header:not(.scrolled) .main-nav{background:transparent;color:#f7f3eb}
 .site-header:not(.scrolled) .main-nav a{color:#f7f3eb}
 .site-header:not(.scrolled) .main-nav a[aria-current=page],.site-header:not(.scrolled) .main-nav .nav-cta{color:var(--champagne)}
