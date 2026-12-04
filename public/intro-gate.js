@@ -1,4 +1,5 @@
 (() => {
+  if (/\/admin\/?$/.test(location.pathname)) return;
   const navigationType = performance.getEntriesByType('navigation')[0]?.type || 'navigate';
   let sameSiteReferrer = false;
   try {
