@@ -6,6 +6,7 @@
 
 /* Brand introduction: a salon-tool choreography that clears on every page load. */
 body.intro-active{overflow:hidden}
+html.intro-pending body{overflow:hidden}
 .brand-intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:#090908;color:#f5f0e7;opacity:1}
 .brand-intro::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 43%,rgba(137,100,40,.17),transparent 43%),radial-gradient(ellipse at 50% 100%,rgba(91,58,20,.12),transparent 37%)}
 .brand-intro::after{content:"";position:absolute;inset:18px;z-index:-1;border:1px solid rgba(198,161,91,.13);pointer-events:none}

@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shades360-salon-site",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-03",
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api", "/api/*", "/images/offers/*"]
+  },
+  "kv_namespaces": [
+    { "binding": "SHADES_OFFERS", "id": "45bb038fdd684cb68ebfa0643777b987" },
+    { "binding": "SHADES_ADMIN", "id": "8fc055f47c114c53ab0213931c3f5ce5" },
+    { "binding": "SHADES_SETUP", "id": "2c07eb11b18e46d2810dd69ff655c4fb" }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

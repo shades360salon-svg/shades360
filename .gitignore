@@ -1,6 +1,10 @@
 node_modules/
+dist/
 data/
+/images/offers/
+/public/images/offers/
 .env
 .env.*
 !.env.example
-.wrangler/cache/
+.wrangler/
+

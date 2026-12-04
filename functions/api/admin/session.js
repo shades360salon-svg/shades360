@@ -6,7 +6,7 @@ export async function onRequestGet({ env, request }) {
   const adminRaw = await env.SHADES_ADMIN.get('admin');
   const configured = !!adminRaw;
   if (!configured) return json({ configured: false }, 200, headers);
-  const session = currentSession(request, env);
+  const session = await currentSession(request, env);
   if (!session) return json({ configured: true, authenticated: false }, 200, headers);
   return json({ configured: true, authenticated: true, email: session.email, csrfToken: session.csrfToken }, 200, headers);
 }

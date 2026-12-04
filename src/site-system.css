@@ -227,3 +227,24 @@ body[data-page="services"] .service-tabs .service-tab{box-sizing:border-box;widt
 body[data-page="gallery"] .gallery-section{padding:clamp(100px,10vw,124px) 0 76px}
 body[data-page="gallery"] .gallery-heading{margin-bottom:0}
 @media(max-width:680px){body[data-page="gallery"] .gallery-section{padding:94px 0 64px}}
+
+/* Mobile service picker: compact square controls, followed directly by the menu. */
+@media(max-width:680px){
+  body[data-page="services"] .service-categories{margin-bottom:24px}
+  body[data-page="services"] .service-categories-heading{margin-bottom:16px}
+  body[data-page="services"] .service-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  body[data-page="services"] .service-tabs .service-tab{grid-template-columns:minmax(0,1fr) 12px;grid-template-rows:auto minmax(0,1fr) 12px;gap:5px;padding:9px;aspect-ratio:1/1}
+  body[data-page="services"] .service-tabs .service-tab>span:nth-child(2){font-size:clamp(9px,2.8vw,12px);line-height:1.2;overflow-wrap:anywhere}
+  body[data-page="services"] .service-tabs .tab-arrow{font-size:13px}
+  body[data-page="services"] .service-feature .service-display{grid-template-columns:minmax(0,1fr);gap:0}
+  body[data-page="services"] .service-photo-wrap{display:none}
+  body[data-page="services"] .service-list-wrap{padding-top:0}
+}
+
+/* Preserve complete offer artwork in the narrow mobile card column. */
+@media(max-width:680px){.offer-card-image{object-fit:contain;background:#f7f4ee}}
+@media(max-width:420px){
+  body[data-page="services"] .service-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  body[data-page="services"] .service-tabs .service-tab{padding:9px 8px}
+  body[data-page="services"] .service-tabs .service-tab>span:nth-child(2){font-size:clamp(9px,3.2vw,12px)}
+}

@@ -6,7 +6,10 @@ const { promisify } = require('node:util');
 
 const scrypt = promisify(crypto.scrypt);
 const ROOT = __dirname;
-const DATA_DIR = path.join(ROOT, 'data');
+const BUILD_DIR = process.env.SHADES_BUILD_DIR ? path.resolve(process.env.SHADES_BUILD_DIR) : path.join(ROOT, 'dist');
+const DATA_DIR = process.env.SHADES_DATA_DIR ? path.resolve(process.env.SHADES_DATA_DIR) : path.join(ROOT, 'data');
+const MEDIA_DIR = process.env.SHADES_MEDIA_DIR ? path.resolve(process.env.SHADES_MEDIA_DIR) : path.join(ROOT, 'images');
+const PUBLIC_MEDIA_DIR = process.env.SHADES_PUBLIC_MEDIA_DIR ? path.resolve(process.env.SHADES_PUBLIC_MEDIA_DIR) : path.join(ROOT, 'public', 'images');
 const OFFERS_FILE = path.join(DATA_DIR, 'offers.json');
 const ADMIN_FILE = path.join(DATA_DIR, 'admin.json');
 const SETUP_TOKEN_FILE = path.join(DATA_DIR, 'setup-token');
@@ -283,9 +286,15 @@ async function handleApi(req, res, url) {
       return json(res, 400, { error: 'The image file is not valid or is larger than 3 MB.' });
     }
     const fileName = `${crypto.randomUUID()}.${imageType.extension}`;
-    const imageDir = path.join(ROOT, 'images', 'offers');
+    const imageDir = path.join(MEDIA_DIR, 'offers');
+    const viteImageDir = path.join(PUBLIC_MEDIA_DIR, 'offers');
+    const buildImageDir = path.join(BUILD_DIR, 'images', 'offers');
     await fs.mkdir(imageDir, { recursive: true });
+    await fs.mkdir(viteImageDir, { recursive: true });
     await fs.writeFile(path.join(imageDir, fileName), image, { mode: 0o644, flag: 'wx' });
+    await fs.writeFile(path.join(viteImageDir, fileName), image, { mode: 0o644, flag: 'wx' });
+    await fs.mkdir(buildImageDir, { recursive: true }).catch(error => { if (error.code !== 'ENOENT') throw error; });
+    await fs.writeFile(path.join(buildImageDir, fileName), image, { mode: 0o644, flag: 'wx' }).catch(error => { if (error.code !== 'ENOENT') throw error; });
     return json(res, 201, { path: `/images/offers/${fileName}` });
   }
   if (route.startsWith('/api/admin/offers')) {
@@ -353,6 +362,38 @@ async function initialize() {
       if (url.pathname.startsWith('/api/')) return await handleApi(req, res, url);
       if (!['GET', 'HEAD'].includes(req.method)) return json(res, 405, { error: 'Method not allowed.' });
       let pathname = decodeURIComponent(url.pathname);
+      try {
+        await fs.access(path.join(BUILD_DIR, 'index.html'));
+        if (pathname === '/' || pathname === '/admin' || pathname === '/admin/' || /^\/(index|services|gallery|contact|admin)\.html$/.test(pathname)) pathname = '/index.html';
+        const builtFile = path.resolve(BUILD_DIR, `.${pathname}`);
+        const builtRelative = path.relative(BUILD_DIR, builtFile);
+        if (builtRelative.startsWith('..') || path.isAbsolute(builtRelative)) return json(res, 404, { error: 'Not found.' });
+        const stat = await fs.stat(builtFile);
+        if (!stat.isFile()) return json(res, 404, { error: 'Not found.' });
+        if (req.method === 'HEAD') {
+          res.writeHead(200, { 'Content-Type': mimeTypes[path.extname(builtFile).toLowerCase()] || 'application/octet-stream' });
+          return res.end();
+        }
+        return await serveFile(res, builtFile);
+      } catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+      }
+      const uploadedImage = pathname.match(/^\/images\/offers\/([A-Za-z0-9._-]+)$/);
+      if (uploadedImage) {
+        const mediaFile = path.join(MEDIA_DIR, 'offers', uploadedImage[1]);
+        try {
+          const stat = await fs.stat(mediaFile);
+          if (stat.isFile()) {
+            if (req.method === 'HEAD') {
+              res.writeHead(200, { 'Content-Type': mimeTypes[path.extname(mediaFile).toLowerCase()] || 'application/octet-stream' });
+              return res.end();
+            }
+            return await serveFile(res, mediaFile);
+          }
+        } catch (error) {
+          if (error.code !== 'ENOENT') throw error;
+        }
+      }
       if (pathname === '/') pathname = '/index.html';
       if (pathname === '/admin' || pathname === '/admin/') return await serveFile(res, path.join(ROOT, 'admin.html'));
       const filePath = path.resolve(ROOT, `.${pathname}`);

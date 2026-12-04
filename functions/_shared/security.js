@@ -24,22 +24,22 @@ export function cookieValue(cookieHeader, name) {
   return '';
 }
 
-export function currentSession(request, env) {
+export async function currentSession(request, env) {
   const token = cookieValue(request.headers.get('cookie'), 'shades360_session');
   if (!token) return null;
-  const key = sha256Hex(token);
-  const raw = env.SHADES_ADMIN.get(`session:${key}`);
+  const key = await sha256Hex(token);
+  const raw = await env.SHADES_ADMIN.get(`session:${key}`);
   if (!raw) return null;
   const session = JSON.parse(raw);
   if (session.expiresAt <= Date.now()) {
-    env.SHADES_ADMIN.delete(`session:${key}`);
+    await env.SHADES_ADMIN.delete(`session:${key}`);
     return null;
   }
   return { ...session, key };
 }
 
-export function requireSession(request, env) {
-  const session = currentSession(request, env);
+export async function requireSession(request, env) {
+  const session = await currentSession(request, env);
   if (!session) return { error: 'Please sign in again.', status: 401 };
   const csrf = request.headers.get('x-csrf-token');
   if (typeof csrf !== 'string' || csrf.length !== session.csrfToken.length ||

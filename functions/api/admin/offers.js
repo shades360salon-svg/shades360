@@ -3,7 +3,7 @@ import { json, requireSession, securityHeaders, readJson, normalizeOffer, todayI
 export async function onRequestGet({ env, request }) {
   const headers = {};
   securityHeaders(new Response(null, { headers }));
-  const session = requireSession(request, env);
+  const session = await requireSession(request, env);
   if (!session) return json(session.error, session.status, headers);
 
   const raw = await env.SHADES_OFFERS.get('offers');
@@ -14,7 +14,7 @@ export async function onRequestGet({ env, request }) {
 export async function onRequestPost({ env, request }) {
   const headers = {};
   securityHeaders(new Response(null, { headers }));
-  const session = requireSession(request, env);
+  const session = await requireSession(request, env);
   if (!session) return json(session.error, session.status, headers);
 
   const input = await readJson(request);
