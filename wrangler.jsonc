@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "shades360-salon-site",
+  "name": "shades360",
   "main": "worker.js",
   "compatibility_date": "2026-12-03",
   "build": {
